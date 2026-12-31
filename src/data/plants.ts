@@ -134,18 +134,5 @@ export const PLANTS: Plant[] = [
     "description": "Healthy fruit saplings (Mango, Jack, Rambutan) — grow your own harvest.",
     "tag": "Homegrown",
     "selectedQty": 0
-  },
-  {
-    "id": 10,
-    "name": "Durian - දූරියන් (Durio zibethinus)",
-    "category": "Fruit",
-    "quantity": 100,
-    "image": "images/duriyan.jpeg",
-    "light": "Full Sun",
-    "water": "Weekly",
-    "level": "Medium",
-    "description": "Durio is a genus of plants in the family Malvaceae. Several species produce an edible fruit known as durian, the most common species being Durio zibethinus",
-    "tag": "Fruit",
-    "selectedQty": 0
   }
 ];

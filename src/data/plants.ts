@@ -7,14 +7,16 @@ export type Plant = {
 
 export const PLANTS: Plant[] = [
   {
-    id: 11, name: 'Bombu - බෝඹු', category: 'Native',
+    id: 11, name: 'Bombu - බෝඹු (Symplocos acuminata)', category: 'Native',
     image: 'images/bombu-illustration.png', catalogOnly: true, imageKind: 'illustration',
-    quantity: 0, selectedQty: 0, light: '', water: '', level: '', description: '', tag: '',
+    quantity: 0, selectedQty: 0, light: '', water: '', level: '',
+    description: 'A native evergreen tree with glossy, pointed leaves and small white flowers. A leafy addition to outdoor gardens and native tree planting projects.', tag: '',
   },
   {
-    id: 12, name: 'Etamba - ඇටඹ', category: 'Native',
+    id: 12, name: 'Etamba - ඇටඹ (Mangifera zeylanica)', category: 'Native',
     image: 'images/etamba-illustration.png', catalogOnly: true, imageKind: 'illustration',
-    quantity: 0, selectedQty: 0, light: '', water: '', level: '', description: '', tag: '',
+    quantity: 0, selectedQty: 0, light: '', water: '', level: '',
+    description: 'Sri Lanka’s endemic wild mango, a large tree with leathery green leaves and small mango-like fruit. Best suited to spacious outdoor areas where its canopy has room to grow.', tag: '',
   },
   {
     "id": 1,

@@ -8,6 +8,7 @@ import InvoiceModal from './components/InvoiceModal';
 import Home from './pages/Home';
 import Plants from './pages/Plants';
 import Location from './pages/Location';
+import ScrollToTop from './components/ScrollToTop';
 
 interface InvoiceItem {
   id: number;
@@ -45,6 +46,7 @@ export default function App() {
 
   return (
     <BrowserRouter basename={import.meta.env.PROD ? '/sasiri-plantation-website-design/' : '/'}>
+      <ScrollToTop />
       <div className="min-h-screen bg-[#04140a] text-[#f7f4e9]">
         <Navbar
           invoiceItems={invoiceItems}

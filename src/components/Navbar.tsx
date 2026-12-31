@@ -1,6 +1,7 @@
 import logo from '../assets/sasiri-logo.png';
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { normalizePath } from '../utils/seo';
 
 interface InvoiceItem {
   id: number;
@@ -29,8 +30,8 @@ export default function Navbar({
 
   const links = [
     { to: '/', label: 'Home' },
-    { to: '/plants', label: 'Buy Plants' },
-    { to: '/location', label: 'Location' },
+    { to: '/plants/', label: 'Buy Plants' },
+    { to: '/location/', label: 'Location' },
   ];
 
   return (
@@ -61,7 +62,7 @@ export default function Navbar({
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-1">
             {links.map((l) => {
-              const active = location.pathname === l.to;
+              const active = normalizePath(location.pathname) === l.to;
               return (
                 <Link
                   key={l.to}
@@ -102,6 +103,7 @@ export default function Navbar({
             onClick={() => setMenuOpen((v) => !v)}
             className="md:hidden w-10 h-10 rounded-full glass flex items-center justify-center text-white"
             aria-label="Menu"
+            aria-expanded={menuOpen}
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               {menuOpen ? (
@@ -122,7 +124,7 @@ export default function Navbar({
                 to={l.to}
                 onClick={() => setMenuOpen(false)}
                 className={`block px-4 py-3 rounded-xl text-sm font-medium ${
-                  location.pathname === l.to
+                  normalizePath(location.pathname) === l.to
                     ? 'bg-green-600/30 text-white border border-green-400/30'
                     : 'text-green-100/80 hover:bg-white/5'
                 }`}

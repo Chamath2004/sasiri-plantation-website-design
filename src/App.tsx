@@ -1,13 +1,14 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { useState } from 'react';
+import { Routes, Route } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { PLANTS } from './data/plants';
-import { loadStock, persistStock } from './utils/stock';
+import { defaultStock, loadStock, persistStock } from './utils/stock';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import InvoiceModal from './components/InvoiceModal';
 import Home from './pages/Home';
 import Plants from './pages/Plants';
 import Location from './pages/Location';
+import NotFound from './pages/NotFound';
 import ScrollToTop from './components/ScrollToTop';
 
 interface InvoiceItem {
@@ -17,9 +18,12 @@ interface InvoiceItem {
 }
 
 export default function App() {
-  const [stock, setStock] = useState(loadStock);
+  const [stock, setStock] = useState(defaultStock);
   const [invoiceItems, setInvoiceItems] = useState<InvoiceItem[]>([]);
   const [invoiceOpen, setInvoiceOpen] = useState(false);
+
+  // Saved stock exists only in the browser, so apply it after the pre-rendered page hydrates.
+  useEffect(() => setStock(loadStock()), []);
 
   const addToInvoice = (plantId: number, qty: number) => {
     if (!Number.isInteger(qty) || qty <= 0 || !stock[plantId]) return;
@@ -45,7 +49,7 @@ export default function App() {
   };
 
   return (
-    <BrowserRouter basename={import.meta.env.PROD ? '/sasiri-plantation-website-design/' : '/'}>
+    <>
       <ScrollToTop />
       <div className="min-h-screen bg-[#04140a] text-[#f7f4e9]">
         <Navbar
@@ -57,6 +61,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/plants" element={<Plants addToInvoice={addToInvoice} stock={stock} saveStock={saveStock} />} />
             <Route path="/location" element={<Location />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />
@@ -68,6 +73,6 @@ export default function App() {
           clearCart={() => setInvoiceItems([])}
         />
       </div>
-    </BrowserRouter>
+    </>
   );
 }

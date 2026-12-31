@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { PLANTS } from '../data/plants';
 import AdminStock from '../components/AdminStock';
+import { assetUrl } from '../utils/seo';
 
 const CATEGORIES = ['All', 'Native', 'Indoor', 'Outdoor', 'Flowering', 'Fruit'];
 
@@ -76,6 +77,7 @@ export default function Plants({
               <button
                 key={c}
                 onClick={() => setActive(c)}
+                aria-pressed={active === c}
                 className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
                   active === c
                     ? 'bg-gradient-to-r from-green-500 to-green-700 text-white shadow-lg shadow-green-900/50'
@@ -104,7 +106,7 @@ export default function Plants({
             >
               <div className="relative aspect-square overflow-hidden">
                 <img
-                  src={p.image}
+                  src={assetUrl(p.image)}
                   alt={p.name}
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
                   loading="lazy"
@@ -130,6 +132,7 @@ export default function Plants({
                   <div className="flex items-center justify-center gap-3">
                     <button
                       onClick={() => updateQuantity(p.id, -1)}
+                      aria-label={`Decrease quantity for ${p.name}`}
                       className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold text-lg transition-all"
                     >
                       -
@@ -145,6 +148,7 @@ export default function Plants({
                     />
                     <button
                       onClick={() => updateQuantity(p.id, 1)}
+                      aria-label={`Increase quantity for ${p.name}`}
                       className="w-10 h-10 rounded-full bg-gradient-to-r from-green-500 to-green-700 hover:scale-105 flex items-center justify-center text-white font-bold text-lg transition-all shadow-lg shadow-green-900/50"
                     >
                       +
@@ -152,6 +156,7 @@ export default function Plants({
                   </div>
                   <button
                     disabled={p.quantity === 0}
+                    aria-label={p.quantity === 0 ? `${p.name} is out of stock` : `Add to Cart: ${p.name}`}
                     onClick={() => addToInvoice(p.id, Math.min(plantQuantities[p.id] || 0, p.quantity))}
                     className="w-full py-3 rounded-full bg-gradient-to-r from-green-600 to-green-800 text-white font-semibold hover:scale-[1.02] transition-all shadow-lg shadow-green-900/40 flex items-center justify-center gap-2"
                   >

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { assetUrl } from '../utils/seo';
 
 export default function Home() {
   return (
@@ -8,8 +9,9 @@ export default function Home() {
         {/* Background image */}
         <div className="absolute inset-0">
           <img
-            src="images/hero.jpg"
+            src={assetUrl('images/hero.jpg')}
             alt="Sasiri Plantation"
+            fetchPriority="high"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#04140a]/70 via-[#04140a]/60 to-[#04140a]" />
@@ -43,7 +45,7 @@ export default function Home() {
 
               <div className="flex flex-wrap gap-4">
                 <Link
-                  to="/plants"
+                  to="/plants/"
                   className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-green-500 to-green-700 text-white font-semibold shadow-xl shadow-green-900/50 hover:shadow-green-500/40 hover:scale-105 transition-all"
                 >
                   Explore Our Plants
@@ -52,7 +54,7 @@ export default function Home() {
                   </svg>
                 </Link>
                 <Link
-                  to="/location"
+                  to="/location/"
                   className="inline-flex items-center gap-3 px-8 py-4 rounded-full glass text-white font-semibold hover:bg-white/10 transition-all"
                 >
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -111,7 +113,7 @@ export default function Home() {
                     </div>
                   </div>
                   <Link
-                    to="/plants"
+                    to="/plants/"
                     className="block text-center w-full py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-medium transition-all"
                   >
                     View in Shop →
@@ -221,7 +223,8 @@ export default function Home() {
                 <div className="glass rounded-3xl overflow-hidden aspect-[3/4]">
                   <img
                     src="https://images.pexels.com/photos/4894424/pexels-photo-4894424.jpeg?auto=compress&cs=tinysrgb&w=600"
-                    alt="Plant"
+                    alt=""
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -242,7 +245,8 @@ export default function Home() {
                 <div className="glass rounded-3xl overflow-hidden aspect-[3/4]">
                   <img
                     src="https://images.pexels.com/photos/9543903/pexels-photo-9543903.jpeg?auto=compress&cs=tinysrgb&w=600"
-                    alt="Plant"
+                    alt=""
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -269,13 +273,13 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
-                to="/plants"
+                to="/plants/"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-green-500 to-green-700 text-white font-medium hover:scale-105 transition-all"
               >
                 Browse Plants →
               </Link>
               <Link
-                to="/location"
+                to="/location/"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-white font-medium hover:bg-white/10 transition-all"
               >
                 Visit Us
@@ -299,7 +303,7 @@ export default function Home() {
                 Browse our catalog of over 500 carefully cultivated plant varieties. From statement floor plants to delicate windowsill friends — there's a Sasiri plant for every home.
               </p>
               <Link
-                to="/plants"
+                to="/plants/"
                 className="inline-flex items-center gap-3 px-10 py-4 rounded-full bg-white text-green-900 font-bold text-lg hover:scale-105 transition-all shadow-2xl shadow-green-900/50"
               >
                 Shop All Plants

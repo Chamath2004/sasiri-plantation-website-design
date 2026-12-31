@@ -45,14 +45,14 @@ export default function Footer() {
             <h4 className="font-display text-lg font-semibold mb-4 text-green-200">Explore</h4>
             <ul className="space-y-2 text-sm text-green-100/60">
               <li><Link to="/" className="hover:text-green-300 transition">Home</Link></li>
-              <li><Link to="/plants" className="hover:text-green-300 transition">Buy Plants</Link></li>
-              <li><Link to="/location" className="hover:text-green-300 transition">Location</Link></li>
+              <li><Link to="/plants/" className="hover:text-green-300 transition">Buy Plants</Link></li>
+              <li><Link to="/location/" className="hover:text-green-300 transition">Location</Link></li>
             </ul>
           </div>
         </div>
 
         <div className="mt-12 pt-6 border-t border-green-400/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-green-100/40">
-          <p>© {new Date().getFullYear()} Sasiri Plantation. Grown with care.</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Sasiri Plantation. Grown with care.</p>
           <p className="flex items-center gap-2">
             Made with <span className="text-green-400">🌿</span> in Sri Lanka
           </p>

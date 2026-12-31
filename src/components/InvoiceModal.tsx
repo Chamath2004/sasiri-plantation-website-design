@@ -34,9 +34,9 @@ export default function InvoiceModal({
         <head>
           <title>Sasiri Plantation Invoice</title>
           <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-          <script src="https://cdn.tailwindcss.com"></script>
+          ${Array.from(document.querySelectorAll('style, link[rel="stylesheet"]'), el => el.outerHTML).join('')}
           <style>
-            body { font-family: 'Inter', sans-serif; background: #04140a; }
+            body { font-family: 'Inter', sans-serif; background: #04140a; padding: 2rem; }
             .font-display { font-family: 'Playfair Display', serif; }
             .invoice-logo { filter: brightness(1.65) saturate(0.85); }
             .text-gradient-green {
@@ -101,9 +101,10 @@ export default function InvoiceModal({
         </html>
       `);
       printWindow.document.close();
-      Promise.all(Array.from(printWindow.document.images).map(image => image.complete
+      const assets = printWindow.document.querySelectorAll<HTMLImageElement | HTMLLinkElement>('img, link[rel="stylesheet"]');
+      Promise.all(Array.from(assets).map(asset => ('complete' in asset ? asset.complete : asset.sheet)
         ? Promise.resolve()
-        : new Promise<void>(resolve => { image.onload = () => resolve(); image.onerror = () => resolve(); })
+        : new Promise<void>(resolve => { asset.onload = () => resolve(); asset.onerror = () => resolve(); })
       )).then(() => {
         printWindow.focus();
         printWindow.print();

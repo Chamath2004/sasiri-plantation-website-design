@@ -3,8 +3,11 @@ import { PLANTS } from '../data/plants';
 export const STOCK_KEY = 'sasiri_admin_stock_v1';
 export type Stock = Record<number, number>;
 
+export const defaultStock = (): Stock =>
+  Object.fromEntries(PLANTS.filter(plant => !plant.catalogOnly).map(plant => [plant.id, plant.quantity]));
+
 export function loadStock(): Stock {
-  const defaults = Object.fromEntries(PLANTS.filter(plant => !plant.catalogOnly).map(plant => [plant.id, plant.quantity]));
+  const defaults = defaultStock();
   try {
     const saved = JSON.parse(localStorage.getItem(STOCK_KEY) || 'null');
     if (saved && typeof saved === 'object' && !Array.isArray(saved)) {

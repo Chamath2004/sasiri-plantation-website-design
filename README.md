@@ -14,7 +14,7 @@ npm run build
 
 The plant catalogue is in `src/data/plants.ts`. Local plant photos are served from `public/images/`.
 The Bombu and Etamba `*-illustration.png` assets are AI-generated leaf close-ups based on the supplied photographic style reference. Their cards are labelled "Illustrative image".
-These names-and-images-only entries use `catalogOnly: true`, so they show no stock quantities or ordering controls and are excluded from the stock editor. Their internal zero value is a placeholder, not a stock count.
+Bombu and Etamba support the stock editor and cart like the other plants. Their default stock is zero until the owner enters the correct quantities in Admin Stock. Existing browser stock values are preserved.
 The original invoice logo remains in `src/assets/sasiri-logo.png`; its licence number is displayed in white by the header and footer.
 
 ## Stock editor

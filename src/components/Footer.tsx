@@ -34,8 +34,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:hello@sasiri.lk" className="hover:text-green-300 transition">
-                  hello@sasiri.lk
+                <a href="mailto:dharmasirihannayaka@gmail.com" className="hover:text-green-300 transition break-all">
+                  dharmasirihannayaka@gmail.com
                 </a>
               </li>
             </ul>

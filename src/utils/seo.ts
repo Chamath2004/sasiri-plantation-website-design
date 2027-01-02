@@ -30,7 +30,7 @@ const BUSINESS = {
   name: 'Sasiri Plantation',
   description: PAGES['/'].description,
   telephone: '+94710437381',
-  email: 'hello@sasiri.lk',
+  email: 'dharmasirihannayaka@gmail.com',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'D349B, Ihala Polgaswaththa, Noori',
@@ -91,7 +91,7 @@ export function llmsTxt(origin: string): string {
 
 - Address: D349B, Ihala Polgaswaththa, Noori, Deraniyagala 71407, Sri Lanka
 - Phone and WhatsApp: +94 71 043 7381 (https://wa.me/94710437381)
-- Email: hello@sasiri.lk
+- Email: dharmasirihannayaka@gmail.com
 - Hours: Monday to Saturday 08:00-18:00, Sunday 09:00-14:00, public holidays by appointment
 - Delivery: across Sri Lanka
 

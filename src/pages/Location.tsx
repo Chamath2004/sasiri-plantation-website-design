@@ -93,8 +93,8 @@ export default function Location() {
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-xs uppercase tracking-wider text-green-200/60 w-16">Email</span>
-                  <a href="mailto:hello@sasiri.lk" className="hover:text-green-300 transition break-all">
-                    hello@sasiri.lk
+                  <a href="mailto:dharmasirihannayaka@gmail.com" className="hover:text-green-300 transition break-all">
+                    dharmasirihannayaka@gmail.com
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
